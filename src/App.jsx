@@ -8,7 +8,7 @@ const ThemeContext = createContext(null);
 const ThemeProvider = ({ children }) => {
   // Check if localStorage is available (for SSR compatibility)
   const isLocalStorageAvailable = typeof window !== 'undefined' && window.localStorage;
-  
+
   // Initialize theme from localStorage or system preference
   const [isDark, setIsDark] = useState(() => {
     if (isLocalStorageAvailable) {
@@ -21,7 +21,7 @@ const ThemeProvider = ({ children }) => {
     }
     return false;
   });
-  
+
   // Apply theme effect - FIXED: Ensuring proper application of dark mode classes
   useEffect(() => {
     if (isDark) {
@@ -36,11 +36,11 @@ const ThemeProvider = ({ children }) => {
       }
     }
   }, [isDark, isLocalStorageAvailable]);
-  
+
   const toggleTheme = () => {
     setIsDark(prev => !prev);
   };
-  
+
   return (
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
       {children}
@@ -99,7 +99,7 @@ const TechBadge = ({ href, title, svg }) => {
 // ThemeToggle component
 const ThemeToggle = () => {
   const { isDark, toggleTheme } = useTheme();
-  
+
   return (
     <button
       onClick={toggleTheme}
@@ -134,17 +134,19 @@ const Home = () => {
   const dateNow = currentDate.getDate();
   const monthNow = currentDate.getMonth() + 1;
   const yearNow = currentDate.getFullYear();
-  
+
   const monthNames = [
     "Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember",
   ];
-  
+
   const longName = monthNames[monthNow - 1];
 
   // State hooks
   const searchRef = useRef();
   const [searchCity, setSearchCity] = useState("Gresik");
+  const [cityId, setCityId] = useState(null);
+  const [cityName, setCityName] = useState("Gresik");
   const [jadwalSholat, setJadwalSholat] = useState({});
   const [date, setDate] = useState(dateNow);
   const [year, setYear] = useState(yearNow);
@@ -155,25 +157,65 @@ const Home = () => {
   const refreshClock = () => {
     setClock(new Date());
   };
-  
-  const getApi = async () => {
+
+  // Search city and get ID
+  const searchCityId = async (cityName) => {
     try {
-      const city = searchCity.toLowerCase();
-      const monthAPI = monthNow.toString().length < 2 ? `0${monthNow}` : monthNow;
       const res = await fetch(
-        `${import.meta.env.VITE_BASE_URL}/${city}/${year}/${monthAPI}.json`
+        `${import.meta.env.VITE_BASE_URL}/v2/sholat/kota/cari/${cityName.toLowerCase()}`
       );
-      
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch city data');
+      }
+
+      const data = await res.json();
+
+      // Get Firts Data
+      if (data.status && data.data && data.data.length > 0) {
+        const firstCity = data.data[0];
+        setCityId(firstCity.id);
+        setCityName(firstCity.lokasi);
+        return firstCity.id;
+      } else {
+        throw new Error('City Not Found');
+      }
+    } catch (error) {
+      console.error("Error searching city:", error);
+      return null;
+    }
+  };
+
+  // Get prayer schedule by city ID
+  const getPrayerSchedule = async (id) => {
+    try {
+      const dayAPI = date.toString().length < 2 ? `0${date}` : date;
+      const monthAPI = monthNow.toString().length < 2 ? `0${monthNow}` : monthNow;
+
+      const res = await fetch(
+        `${import.meta.env.VITE_BASE_URL}/v2/sholat/jadwal/${id}/${year}/${monthAPI}/${dayAPI}`
+      );
+
       if (!res.ok) {
         throw new Error('Failed to fetch prayer times');
       }
-      
+
       const data = await res.json();
-      setJadwalSholat(data);
+
+      if (data.status && data.data) {
+        setJadwalSholat(data.data.jadwal);
+      } else {
+        throw new Error('Data not available');
+      }
     } catch (error) {
       console.error("Error fetching prayer times:", error);
-      // You could handle the error properly here
-      // For example, show an error message to the user
+    }
+  };
+
+  const getApi = async () => {
+    const id = await searchCityId(searchCity);
+    if (id) {
+      await getPrayerSchedule(id);
     }
   };
 
@@ -190,18 +232,18 @@ const Home = () => {
   useEffect(() => {
     getApi();
     const timerId = setInterval(refreshClock, 1000);
-    
+
     return () => clearInterval(timerId);
   }, [searchCity]);
 
   // Prayer times data
   const prayerTimes = [
-    { name: "Subuh", time: jadwalSholat[date - 1]?.shubuh },
-    { name: "Dhuha", time: jadwalSholat[date - 1]?.dhuha   },
-    { name: "Dhuhur", time: jadwalSholat[date - 1]?.dzuhur },
-    { name: "Ashar", time: jadwalSholat[date - 1]?.ashr },
-    { name: "Maghrib", time: jadwalSholat[date - 1]?.magrib },
-    { name: "Isya", time: jadwalSholat[date - 1]?.isya }
+    { name: "Subuh", time: jadwalSholat?.subuh },
+    { name: "Dhuha", time: jadwalSholat?.dhuha },
+    { name: "Dhuhur", time: jadwalSholat?.dzuhur },
+    { name: "Ashar", time: jadwalSholat?.ashar },
+    { name: "Maghrib", time: jadwalSholat?.maghrib },
+    { name: "Isya", time: jadwalSholat?.isya }
   ];
 
   return (
@@ -258,7 +300,7 @@ const Home = () => {
               Ayo Sholat!
             </h1>
           </div>
-          
+
           <div className="flex flex-col md:flex-row justify-between items-center mb-8 px-4">
             <h2 className="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-200 mb-2 md:mb-0">
               {searchCity}, {date} {longName} {year}
@@ -269,20 +311,20 @@ const Home = () => {
               </span>
             </div>
           </div>
-          
+
           {/* Prayer Times */}
           <div className="mb-8">
             {prayerTimes.map((prayer, index) => (
               <PrayerTimeCard key={index} name={prayer.name} time={prayer.time} />
             ))}
           </div>
-          
+
           {/* Quote */}
-          <Quote 
-            text="Jagalah Sholatmu, karena ketika kau kehilangannya, kamu akan kehilangan yang lainnya" 
-            author="Umar bin Khattab" 
+          <Quote
+            text="Jagalah Sholatmu, karena ketika kau kehilangannya, kamu akan kehilangan yang lainnya"
+            author="Umar bin Khattab"
           />
-          
+
           {/* Tech Stack */}
           <div className="flex items-center justify-center py-8 gap-4">
             <TechBadge
@@ -336,7 +378,7 @@ const Home = () => {
           </div>
         </div>
       </div>
-      
+
       {/* Footer */}
       <footer className="py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
         <div className="container mx-auto px-4 text-center text-slate-600 dark:text-slate-400">
