@@ -58,12 +58,18 @@ const useTheme = () => {
 };
 
 // Prayer time card component
-const PrayerTimeCard = ({ name, time }) => {
+const PrayerTimeCard = ({ name, time, isActive }) => {
   return (
-    <div className="flex flex-row justify-between items-center mb-4 p-3 rounded-lg border dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all bg-white dark:bg-slate-900">
-      <h3 className="text-lg font-medium dark:text-white">{name}</h3>
-      <div className="rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2">
-        <p className="text-end text-lg font-medium text-slate-800 dark:text-slate-200">
+    <div className={`flex flex-row justify-between items-center mb-4 p-3 rounded-lg border transition-all
+      ${isActive
+        ? "bg-slate-800 border-slate-700 dark:bg-white dark:border-slate-200"
+        : "bg-white border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-700 dark:hover:bg-slate-800"
+      }`}>
+      <h3 className={`text-lg font-medium ${isActive ? "text-white dark:text-slate-900" : "dark:text-white"}`}>
+        {name}
+      </h3>
+      <div className={`rounded-xl px-4 py-2 ${isActive ? "bg-slate-700 dark:bg-slate-100" : "bg-slate-100 dark:bg-slate-800"}`}>
+        <p className={`text-end text-lg font-medium ${isActive ? "text-slate-100 dark:text-slate-800" : "text-slate-800 dark:text-slate-200"}`}>
           {time || "--:--"}
         </p>
       </div>
@@ -125,6 +131,24 @@ const ThemeToggle = () => {
       )}
     </button>
   );
+};
+
+const parseTime = (timeStr) => {
+  if (!timeStr) return null;
+  const [hours, minutes] = timeStr.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+
+const getActivePrayer = (prayerTimes, currentTime) => {
+  const currentMinutes = currentTime.getHours() * 60 + currentTime.getMinutes();
+
+  for (let i = prayerTimes.length - 1; i >= 0; i--) {
+    const prayerMinutes = parseTime(prayerTimes[i].time);
+    if (prayerMinutes !== null && currentMinutes >= prayerMinutes) {
+      return prayerTimes[i].name;
+    }
+  }
+  return null;
 };
 
 // Main application component
@@ -246,6 +270,8 @@ const Home = () => {
     { name: "Isya", time: jadwalSholat?.isya }
   ];
 
+  const activePrayer = getActivePrayer(prayerTimes, clock);
+
   return (
     <section className="font-sans min-h-screen transition-colors duration-300 bg-white dark:bg-slate-950">
       {/* Navbar */}
@@ -315,7 +341,12 @@ const Home = () => {
           {/* Prayer Times */}
           <div className="mb-8">
             {prayerTimes.map((prayer, index) => (
-              <PrayerTimeCard key={index} name={prayer.name} time={prayer.time} />
+              <PrayerTimeCard
+                key={index}
+                name={prayer.name}
+                time={prayer.time}
+                isActive={activePrayer === prayer.name}
+              />
             ))}
           </div>
 

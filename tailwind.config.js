@@ -6,6 +6,7 @@ export default {
     extend: {
       fontFamily: {
         poppins: ["Poppins", "sans-serif"],
+        jetbrains: ["JetBrains Mono", "monospace"]
       },
     },
     colors: {
