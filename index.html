@@ -1,10 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.png" />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ayo Sholat — jadwal sholat harian dan bulanan lengkap dengan hitung mundur ke waktu sholat berikutnya."
+    />
+    <meta property="og:title" content="Ayo Sholat" />
+    <meta
+      property="og:description"
+      content="Jadwal sholat harian dan bulanan dengan hitung mundur ke waktu sholat berikutnya."
+    />
+    <meta property="og:image" content="/logo.png" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>Ayo Sholat</title>
+    <script>
+      // Terapkan tema sebelum React mount agar tidak ada kedipan putih.
+      (function () {
+        try {
+          var saved = localStorage.getItem("ayo-sholat:theme");
+          var isDark =
+            saved !== null
+              ? saved === "true"
+              : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (isDark) document.documentElement.classList.add("dark");
+        } catch (error) {
+          // Abaikan storage yang diblokir.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
