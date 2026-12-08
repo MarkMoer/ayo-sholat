@@ -1,10 +1,13 @@
 import { ThemeProvider } from "./hooks/useTheme";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Home } from "./Home";
 
 const App = () => (
-  <ThemeProvider>
-    <Home />
-  </ThemeProvider>
+  <ErrorBoundary>
+    <ThemeProvider>
+      <Home />
+    </ThemeProvider>
+  </ErrorBoundary>
 );
 
 export default App;

@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Locally installed agent skill (unslop) — not part of the repo
+.agents/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

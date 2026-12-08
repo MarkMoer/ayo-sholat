@@ -8,12 +8,12 @@ export const ThemeToggle = () => {
     <button
       type="button"
       onClick={toggleTheme}
-      className="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      className="p-2 rounded-lg bg-ink-100 dark:bg-ink-900 text-ink-600 dark:text-ink-100 ease-unslop transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
       aria-pressed={isDark}
       aria-label={isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}
       title={isDark ? "Tema terang" : "Tema gelap"}
     >
-      {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+      {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   );
 };

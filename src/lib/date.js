@@ -51,6 +51,4 @@ export const formatMonthLabel = (monthKey) =>
 
 // Format manual agar pemisah jam selalu ":" (id-ID memakai ".").
 export const formatClock = (date) =>
-  [date.getHours(), date.getMinutes(), date.getSeconds()]
-    .map((value) => String(value).padStart(2, "0"))
-    .join(":");
+  [date.getHours(), date.getMinutes(), date.getSeconds()].map((value) => String(value).padStart(2, "0")).join(":");

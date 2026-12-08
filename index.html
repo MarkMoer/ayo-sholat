@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -23,10 +23,7 @@
       (function () {
         try {
           var saved = localStorage.getItem("ayo-sholat:theme");
-          var isDark =
-            saved !== null
-              ? saved === "true"
-              : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = saved !== null ? saved === "true" : window.matchMedia("(prefers-color-scheme: dark)").matches;
           if (isDark) document.documentElement.classList.add("dark");
         } catch (error) {
           // Abaikan storage yang diblokir.

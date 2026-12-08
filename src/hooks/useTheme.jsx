@@ -3,9 +3,7 @@ import { ThemeContext } from "../lib/theme";
 import { readJSON, writeJSON } from "../lib/storage";
 
 const THEME_KEY = "ayo-sholat:theme";
-const prefersDark = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-color-scheme: dark)").matches;
+const prefersDark = () => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 export const ThemeProvider = ({ children }) => {
   const [isDark, setIsDark] = useState(() => {
@@ -38,9 +36,5 @@ export const ThemeProvider = ({ children }) => {
     });
   };
 
-  return (
-    <ThemeContext.Provider value={{ isDark, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ isDark, toggleTheme }}>{children}</ThemeContext.Provider>;
 };

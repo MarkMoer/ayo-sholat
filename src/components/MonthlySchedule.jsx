@@ -27,14 +27,14 @@ export const MonthlySchedule = ({
     return (
       <>
         {/* Tabel untuk layar lebar */}
-        <div className="hidden md:block overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+        <div className="hidden md:block overflow-x-auto rounded-xl border border-ink-200 dark:border-ink-800">
           <table className="w-full text-sm">
-            <caption className="sr-only">
-              Jadwal sholat bulan {formatMonthLabel(monthKey)}
-            </caption>
-            <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <caption className="sr-only">Jadwal sholat bulan {formatMonthLabel(monthKey)}</caption>
+            <thead className="bg-ink-100 dark:bg-ink-900 text-ink-500 dark:text-ink-200">
               <tr>
-                <th scope="col" className="px-3 py-2 text-left font-medium">Tanggal</th>
+                <th scope="col" className="px-3 py-2 text-left font-medium">
+                  Tanggal
+                </th>
                 {COLUMNS.map((column) => (
                   <th key={column.key} scope="col" className="px-3 py-2 text-center font-medium">
                     {column.label}
@@ -49,15 +49,17 @@ export const MonthlySchedule = ({
                   <tr
                     key={day.date}
                     aria-current={isToday ? "date" : undefined}
-                    className={isToday
-                      ? "bg-slate-800 font-medium text-white dark:bg-slate-700 dark:text-white"
-                      : "odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-950 text-slate-700 dark:text-slate-300"}
+                    className={
+                      isToday
+                        ? "bg-ink-800 font-medium text-white dark:bg-ink-100 dark:text-ink-800"
+                        : "odd:bg-white even:bg-ink-50 dark:odd:bg-ink-800 dark:even:bg-ink-900 text-ink-500 dark:text-ink-200"
+                    }
                   >
                     <th scope="row" className="px-3 py-2 text-left whitespace-nowrap font-normal">
                       {formatShortDay(day.date)}
                     </th>
                     {COLUMNS.map((column) => (
-                      <td key={column.key} className="px-3 py-2 text-center font-jetbrains">
+                      <td key={column.key} className="px-3 py-2 text-center font-jetbrains tabular-nums">
                         {day[column.key] || "--:--"}
                       </td>
                     ))}
@@ -76,20 +78,27 @@ export const MonthlySchedule = ({
               <li
                 key={day.date}
                 aria-current={isToday ? "date" : undefined}
-                className={`rounded-lg border p-3 ${
+                className={`rounded-xl border p-4 ${
                   isToday
-                    ? "border-slate-800 bg-slate-800 text-white dark:border-blue-500 dark:bg-slate-700"
-                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                    ? "border-ink-800 bg-ink-800 text-white dark:border-ink-100 dark:bg-ink-100 dark:text-ink-800"
+                    : "border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900"
                 }`}
               >
-                <p className={`font-medium mb-2 ${isToday ? "text-white" : "text-slate-800 dark:text-white"}`}>
-                  {formatShortDay(day.date)}{isToday ? " · Hari ini" : ""}
+                <p className={`font-medium mb-2 ${isToday ? "text-white dark:text-ink-800" : "text-ink-600 dark:text-white"}`}>
+                  {formatShortDay(day.date)}
+                  {isToday ? " · Hari ini" : ""}
                 </p>
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
                   {COLUMNS.map((column) => (
                     <div key={column.key} className="flex justify-between">
-                      <dt className={isToday ? "text-slate-300" : "text-slate-600 dark:text-slate-400"}>{column.label}</dt>
-                      <dd className={`font-jetbrains ${isToday ? "text-white" : "text-slate-800 dark:text-slate-200"}`}>
+                      <dt className={isToday ? "text-ink-300 dark:text-ink-500" : "text-ink-500 dark:text-ink-300"}>
+                        {column.label}
+                      </dt>
+                      <dd
+                        className={`font-jetbrains tabular-nums ${
+                          isToday ? "text-white dark:text-ink-800" : "text-ink-600 dark:text-ink-100"
+                        }`}
+                      >
                         {day[column.key] || "--:--"}
                       </dd>
                     </div>
@@ -106,14 +115,12 @@ export const MonthlySchedule = ({
   return (
     <div className="mt-10">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <h2 className="text-xl font-semibold text-slate-800 dark:text-white">
-          Jadwal {formatMonthLabel(monthKey)}
-        </h2>
+        <h2 className="text-xl font-medium text-ink-600 dark:text-white">Jadwal {formatMonthLabel(monthKey)}</h2>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => onShiftMonth(-1)}
-            className="px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 text-ink-500 dark:text-ink-200 hover:bg-ink-100 dark:hover:bg-ink-900 ease-unslop transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
             aria-label="Bulan sebelumnya"
           >
             ‹ Bulan lalu
@@ -121,14 +128,14 @@ export const MonthlySchedule = ({
           <button
             type="button"
             onClick={onToday}
-            className="px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 text-ink-500 dark:text-ink-200 hover:bg-ink-100 dark:hover:bg-ink-900 ease-unslop transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
           >
             Hari ini
           </button>
           <button
             type="button"
             onClick={() => onShiftMonth(1)}
-            className="px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 text-ink-500 dark:text-ink-200 hover:bg-ink-100 dark:hover:bg-ink-900 ease-unslop transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
             aria-label="Bulan berikutnya"
           >
             Bulan depan ›
@@ -137,13 +144,16 @@ export const MonthlySchedule = ({
       </div>
 
       {isError && (
-        <div className="mb-4 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-red-700 dark:text-red-300" role="alert">
+        <div
+          className="mb-4 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-red-700 dark:text-red-300"
+          role="alert"
+        >
           <p>{error || "Gagal memuat jadwal bulan ini."}</p>
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="mt-2 px-3 py-1.5 rounded-md border border-red-300 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+              className="mt-2 px-3 py-1.5 rounded-lg border border-red-300 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/40 ease-unslop transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
             >
               Coba lagi
             </button>
@@ -152,16 +162,12 @@ export const MonthlySchedule = ({
       )}
 
       {isLoading && days.length === 0 && (
-        <p className="text-center text-slate-600 dark:text-slate-400" aria-live="polite">
-          Memuat jadwal bulan ini...
+        <p className="text-center text-ink-500 dark:text-ink-300" aria-live="polite">
+          Memuat jadwal bulan ini…
         </p>
       )}
 
-      {isEmpty && (
-        <p className="text-center text-slate-600 dark:text-slate-400">
-          Jadwal bulan ini belum tersedia.
-        </p>
-      )}
+      {isEmpty && <p className="text-center text-ink-500 dark:text-ink-300">Jadwal bulan ini belum tersedia.</p>}
 
       {table}
     </div>

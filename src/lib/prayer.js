@@ -11,8 +11,7 @@ export const PRAYER_DEFINITIONS = [
 
 // Waktu yang ikut disorot sebagai penanda aktif dan target hitung mundur.
 // Dhuha termasuk (sunnah), sedangkan Imsak/Terbit hanya informasi.
-const trackedOnly = (entries) =>
-  (entries || []).filter((entry) => entry.kind !== "info");
+const trackedOnly = (entries) => (entries || []).filter((entry) => entry.kind !== "info");
 
 export const parseTime = (time) => {
   if (typeof time !== "string") return null;

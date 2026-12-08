@@ -80,7 +80,7 @@ export const CitySearch = ({ onSelect }) => {
       : undefined;
 
   return (
-    <div ref={containerRef} className="relative w-full md:w-72">
+    <div ref={containerRef} className="relative flex-1 min-w-0 md:w-72 md:flex-none">
       <label htmlFor={`${listboxId}-input`} className="sr-only">
         Cari kota
       </label>
@@ -93,7 +93,7 @@ export const CitySearch = ({ onSelect }) => {
         aria-controls={hasListbox ? listboxId : undefined}
         aria-autocomplete="list"
         aria-activedescendant={activeOptionId}
-        placeholder="Cari kota..."
+        placeholder="Cari kota"
         autoComplete="off"
         value={keyword}
         onChange={(event) => {
@@ -102,19 +102,24 @@ export const CitySearch = ({ onSelect }) => {
         }}
         onFocus={() => setIsOpen(true)}
         onKeyDown={handleKeyDown}
-        className="w-full p-2 pl-3 pr-10 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full h-9 px-3 pr-10 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-ink-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-gold-500"
       />
       <div
-        className="pointer-events-none absolute top-2.5 right-3 text-slate-500 dark:text-slate-400"
+        className="pointer-events-none absolute top-1/2 -translate-y-1/2 right-3 text-ink-400 dark:text-ink-300"
         aria-hidden="true"
       >
         {status === "loading" ? <LoaderCircle size={18} className="animate-spin" /> : <Search size={18} />}
       </div>
 
       {showPanel && (
-        <div className="absolute z-20 mt-1 w-full rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg">
+        <div className="absolute z-20 mt-1 w-full rounded-xl border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 shadow-lg ease-unslop transition-opacity duration-150">
           {visibleResults.length > 0 && (
-            <ul id={listboxId} role="listbox" aria-label="Hasil pencarian kota" className="max-h-64 overflow-y-auto py-1">
+            <ul
+              id={listboxId}
+              role="listbox"
+              aria-label="Hasil pencarian kota"
+              className="max-h-64 overflow-y-auto py-1"
+            >
               {visibleResults.map((city, index) => (
                 <li
                   key={city.id}
@@ -126,8 +131,8 @@ export const CitySearch = ({ onSelect }) => {
                   onMouseEnter={() => setHighlighted(index)}
                   className={`px-3 py-2 text-sm cursor-pointer ${
                     index === highlighted
-                      ? "bg-blue-50 dark:bg-slate-700 text-slate-900 dark:text-white"
-                      : "text-slate-700 dark:text-slate-200"
+                      ? "bg-gold-100 dark:bg-ink-800 text-ink-600 dark:text-white"
+                      : "text-ink-500 dark:text-ink-200"
                   }`}
                 >
                   {city.lokasi}
@@ -137,13 +142,13 @@ export const CitySearch = ({ onSelect }) => {
           )}
 
           {status === "loading" && (
-            <p className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
-              Mencari kota...
+            <p className="px-3 py-2 text-sm text-ink-400 dark:text-ink-300" aria-live="polite">
+              Mencari kota…
             </p>
           )}
 
           {status === "empty" && (
-            <p className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+            <p className="px-3 py-2 text-sm text-ink-400 dark:text-ink-300" aria-live="polite">
               Kota tidak ditemukan.
             </p>
           )}

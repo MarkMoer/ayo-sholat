@@ -1,38 +1,40 @@
 import { formatCountdown } from "../lib/prayer";
 
+/**
+ * Momen layar ini: angka hitung mundur sebagai satu elemen terang.
+ * Angka besar mono dengan `tabular-nums`, satu aksen emas.
+ */
 export const NextPrayerCountdown = ({ next, now }) => {
   if (!next) {
     return (
-      <div className="my-6 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-4 py-3 text-center text-slate-600 dark:text-slate-400">
-        Menunggu jadwal sholat berikutnya...
+      <div className="my-6 rounded-xl border border-ink-200 dark:border-ink-800 bg-ink-50 dark:bg-ink-900 px-4 py-3 text-center text-ink-500 dark:text-ink-300">
+        Menunggu jadwal sholat berikutnya…
       </div>
     );
   }
 
   const countdown = formatCountdown(next.at, now);
-  const targetLabel = `${next.label}${next.kind === "sunnah" ? " (sunnah)" : ""}${
-    next.dayOffset > 0 ? " besok" : ""
-  }`;
+  const targetLabel = `${next.label}${next.kind === "sunnah" ? " (sunnah)" : ""}${next.dayOffset > 0 ? " besok" : ""}`;
 
   return (
-    <div className="my-6 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-4 py-3">
+    <div className="my-6 rounded-xl border border-ink-200 dark:border-ink-800 bg-ink-50 dark:bg-ink-900 px-4 py-4 text-center">
       {/* Hanya perubahan target yang diumumkan, bukan hitungan per detik. */}
       <p className="sr-only" aria-live="polite">
         Sholat berikutnya: {targetLabel}
       </p>
 
-      <p className="text-center text-slate-700 dark:text-slate-300" aria-hidden="true">
+      <p className="text-ink-500 dark:text-ink-300" aria-hidden="true">
         Menuju{" "}
-        <span className="font-semibold text-slate-900 dark:text-white">{next.label}</span>
+        <span className="font-medium text-ink-600 dark:text-white">{next.label}</span>
         {next.kind === "sunnah" && (
-          <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-400/20 dark:text-amber-200">
+          <span className="ml-2 text-[11px] leading-3 px-2 py-0.5 rounded-full bg-gold-100 text-gold-800 dark:bg-gold-800 dark:text-gold-100">
             Sunnah
           </span>
         )}
-        {next.dayOffset > 0 && <span className="text-slate-500 dark:text-slate-400"> (besok)</span>}
+        {next.dayOffset > 0 && <span className="text-ink-400 dark:text-ink-400"> (besok)</span>}
       </p>
       <p
-        className="text-center font-jetbrains text-2xl mt-1 text-blue-600 dark:text-blue-400"
+        className="font-jetbrains tabular-nums text-[32px] leading-none mt-2 text-gold-600 dark:text-gold-300"
         aria-hidden="true"
       >
         {countdown ?? "--:--:--"}

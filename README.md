@@ -33,5 +33,7 @@ Data disediakan oleh [api.myquran.com](https://api.myquran.com). Jam yang ditamp
 ## Catatan
 
 - Kota terakhir dan preferensi tema disimpan di `localStorage`.
+- Jadwal bulanan yang sudah diambil disimpan di `localStorage` (maksimal 12 bulan terakhir), sehingga aplikasi tetap menampilkan jadwal terakhir saat API tidak terjangkau.
 - Notifikasi adzan belum tersedia.
-- Perintah lain: `npm run build`, `npm run preview`, `npm run lint`.
+- Perintah lain: `npm run build`, `npm run preview`, `npm run lint`, `npm test`, `npm run format`.
+- CI otomatis di GitHub Actions (`.github/workflows/ci.yml`) menjalankan lint, test, dan build pada setiap push dan pull request.
